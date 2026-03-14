@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>Landing Page Wireframe — Cortometraje Animado</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #ffffff;
+    width: 1440px;
+    margin: 0 auto;
+  }
+
+  /* ── Helpers ── */
+  .ph { background: #E2E2E2; border-radius: 4px; }
+  .ph-dark { background: #C4C4C4; border-radius: 4px; }
+  .ph-img {
+    background: #D8D8D8;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 11px;
+    letter-spacing: .04em;
+  }
+  .section-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 8px;
+  }
+  .divider {
+    width: 1px;
+    background: #DADADA;
+  }
+
+  /* ══════════════════════════════════
+     01 · STICKY NAV
+  ══════════════════════════════════ */
+  .nav {
+    width: 100%;
+    height: 64px;
+    background: #F7F7F7;
+    border-bottom: 1px solid #E0E0E0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 80px;
+  }
+  .nav-logo { width: 100px; height: 20px; }
+  .nav-links { display: flex; gap: 40px; align-items: center; }
+  .nav-link { width: 56px; height: 11px; }
+  .nav-cta {
+    width: 160px;
+    height: 38px;
+    border: 2px solid #333;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: .04em;
+  }
+
+  /* ══════════════════════════════════
+     02 · HERO
+  ══════════════════════════════════ */
+  .hero {
+    width: 100%;
+    background: #F0F0F0;
+    padding: 80px 80px 72px;
+    display: flex;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero-text { flex: 1; }
+  .hero-eyebrow { width: 130px; height: 11px; margin-bottom: 20px; }
+  .hero-h1a { width: 100%; height: 52px; margin-bottom: 12px; }
+  .hero-h1b { width: 78%; height: 52px; margin-bottom: 24px; }
+  .hero-sub { width: 100%; height: 11px; margin-bottom: 8px; }
+  .hero-sub2 { width: 82%; height: 11px; margin-bottom: 36px; }
+  .hero-btns { display: flex; gap: 14px; }
+  .btn-primary {
+    height: 48px;
+    width: 200px;
+    background: #333;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: .03em;
+  }
+  .btn-secondary {
+    height: 48px;
+    width: 150px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+  }
+  .hero-video {
+    flex: 1;
+    aspect-ratio: 16/9;
+    background: #DEDEDE;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid #CCC;
+  }
+  .video-badge {
+    background: #F7F7F7;
+    border: 1px solid #D0D0D0;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #666;
+    padding: 4px 10px;
+    letter-spacing: .06em;
+  }
+  .play-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2.5px solid #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .play-triangle {
+    width: 0;
+    height: 0;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-left: 18px solid #888;
+    margin-left: 4px;
+  }
+  .video-caption { font-size: 11px; color: #888; }
+
+  /* ══════════════════════════════════
+     03 · AWARDS STRIP
+  ══════════════════════════════════ */
+  .awards {
+    width: 100%;
+    background: #fff;
+    padding: 32px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #EBEBEB;
+    border-bottom: 1px solid #EBEBEB;
+  }
+  .award-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .award-badge {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #E8E8E8;
+    border: 1px solid #D0D0D0;
+  }
+  .award-name { width: 72px; height: 9px; }
+  .award-year { width: 48px; height: 8px; background: #DADADA; border-radius: 4px; }
+
+  /* ══════════════════════════════════
+     04 · ABOUT THE FILM
+  ══════════════════════════════════ */
+  .about {
+    width: 100%;
+    padding: 80px 80px;
+    display: flex;
+    gap: 64px;
+    align-items: flex-start;
+    background: #fff;
+  }
+  .about-text { flex: 1; }
+  .section-label { width: 90px; height: 10px; margin-bottom: 16px; background: #BDBDBD; border-radius: 4px; }
+  .h2a { width: 100%; height: 34px; margin-bottom: 10px; }
+  .h2b { width: 65%; height: 34px; margin-bottom: 28px; }
+  .body-l { width: 100%; height: 10px; margin-bottom: 8px; }
+  .body-s { width: 62%; height: 10px; margin-bottom: 28px; }
+  .stats { display: flex; gap: 12px; }
+  .stat-chip {
+    height: 32px;
+    flex: 1;
+    background: #F2F2F2;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stat-inner { width: 60px; height: 9px; background: #CACACA; border-radius: 3px; }
+  .about-imgs {
+    flex: 1;
+    position: relative;
+    height: 340px;
+  }
+  .img-main {
+    position: absolute;
+    top: 0; left: 0; right: 28px; bottom: 28px;
+    background: #E0E0E0;
+    border-radius: 8px;
+    border: 1px solid #CCC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #AAA;
+  }
+  .img-over {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 58%; height: 52%;
+    background: #D0D0D0;
+    border-radius: 8px;
+    border: 1px solid #C0C0C0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #AAA;
+  }
+
+  /* ══════════════════════════════════
+     05 · STILLS GALLERY
+  ══════════════════════════════════ */
+  .gallery {
+    background: #F7F7F7;
+    padding: 72px 80px;
+  }
+  .gallery-header {
+    text-align: center;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .gallery-h2 { width: 320px; height: 30px; }
+  .gallery-sub { width: 380px; height: 10px; background: #CACACA; border-radius: 4px; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .gallery-item {
+    aspect-ratio: 16/10;
+    background: #DCDCDC;
+    border-radius: 8px;
+    border: 1px solid #C8C8C8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #AAA;
+  }
+
+  /* ══════════════════════════════════
+     06 · FILM CLIP + QUOTE
+  ══════════════════════════════════ */
+  .clip1 {
+    background: #EBEBEB;
+    padding: 80px 80px;
+    display: flex;
+    gap: 64px;
+    align-items: center;
+  }
+  .quote-block { flex: 1; }
+  .quote-mark {
+    font-size: 64px;
+    line-height: 1;
+    color: #BBBBBB;
+    margin-bottom: 6px;
+    font-family: Georgia, serif;
+  }
+  .q-line { width: 100%; height: 18px; background: #C8C8C8; border-radius: 4px; margin-bottom: 8px; }
+  .q-line-s { width: 52%; height: 18px; background: #C8C8C8; border-radius: 4px; margin-bottom: 24px; }
+  .quote-attr { display: flex; align-items: center; gap: 12px; }
+  .attr-avatar { width: 38px; height: 38px; border-radius: 50%; background: #C4C4C4; }
+  .attr-name { width: 90px; height: 10px; margin-bottom: 5px; }
+  .attr-role { width: 64px; height: 8px; background: #CACACA; border-radius: 3px; }
+  .clip-video {
+    flex: 1;
+    aspect-ratio: 16/9;
+    background: #DEDEDE;
+    border-radius: 10px;
+    border: 1px solid #CCC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* ══════════════════════════════════
+     07 · PRODUCT / AMAZON CTA
+  ══════════════════════════════════ */
+  .product {
+    background: #fff;
+    padding: 80px 80px;
+    display: flex;
+    gap: 64px;
+    align-items: flex-start;
+  }
+  .product-text { flex: 1; }
+  .includes-label { width: 110px; height: 9px; background: #BDBDBD; border-radius: 3px; margin-bottom: 16px; }
+  .include-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .check-circle {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid #BBBBBB;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #888;
+  }
+  .include-text { height: 10px; flex: 1; background: #DEDEDE; border-radius: 3px; }
+  .product-card {
+    flex: 1;
+    background: #F5F5F5;
+    border: 1px solid #E0E0E0;
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .prod-img {
+    aspect-ratio: 1;
+    background: #E0E0E0;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #AAA;
+  }
+  .prod-title { width: 100%; height: 13px; margin-bottom: 6px; }
+  .prod-title2 { width: 72%; height: 13px; margin-bottom: 12px; }
+  .stars { display: flex; gap: 4px; margin-bottom: 8px; align-items: center; }
+  .star {
+    width: 14px; height: 14px;
+    clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    background: #AAAAAA;
+  }
+  .star-count { width: 48px; height: 9px; background: #CACACA; border-radius: 3px; margin-left: 4px; }
+  .price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 14px;
+  }
+  .amazon-btn {
+    width: 100%;
+    height: 44px;
+    background: #333;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .prime-line { width: 80px; height: 8px; background: #CACACA; border-radius: 3px; margin: 0 auto; }
+
+  /* ══════════════════════════════════
+     08 · PRESS & ACCLAIM
+  ══════════════════════════════════ */
+  .press {
+    background: #F0F0F0;
+    padding: 72px 80px;
+  }
+  .press-header {
+    text-align: center;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .press-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .press-card {
+    background: #fff;
+    border: 1px solid #E0E0E0;
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .press-logo { width: 80px; height: 20px; margin-bottom: 14px; background: #D0D0D0; border-radius: 3px; }
+  .press-line { width: 100%; height: 9px; margin-bottom: 6px; }
+  .press-short { width: 68%; height: 9px; }
+  .ratings { display: flex; justify-content: center; gap: 80px; }
+  .rating-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .rating-num { font-size: 36px; font-weight: 700; color: #333; }
+  .rating-lbl { width: 72px; height: 9px; background: #CACACA; border-radius: 3px; }
+
+  /* ══════════════════════════════════
+     09 · SECOND FILM CLIP
+  ══════════════════════════════════ */
+  .clip2 {
+    background: #fff;
+    padding: 80px 80px;
+    display: flex;
+    gap: 64px;
+    align-items: center;
+  }
+  .clip2-video {
+    flex: 1;
+    aspect-ratio: 16/9;
+    background: #E0E0E0;
+    border-radius: 10px;
+    border: 1px solid #CCC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .clip2-text { flex: 1; }
+
+  /* ══════════════════════════════════
+     10 · CHARACTERS
+  ══════════════════════════════════ */
+  .characters {
+    background: #F7F7F7;
+    padding: 72px 80px;
+  }
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .char-card {
+    background: #fff;
+    border: 1px solid #E0E0E0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .char-img {
+    aspect-ratio: 3/4;
+    background: #DCDCDC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #AAA;
+  }
+  .char-info { padding: 12px 14px; }
+  .char-name { width: 100%; height: 12px; margin-bottom: 7px; }
+  .char-role { width: 65%; height: 9px; background: #CACACA; border-radius: 3px; }
+
+  /* ══════════════════════════════════
+     11 · CUSTOMER REVIEWS
+  ══════════════════════════════════ */
+  .reviews {
+    background: #fff;
+    padding: 72px 80px;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .review-card {
+    background: #F5F5F5;
+    border: 1px solid #E8E8E8;
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .review-stars { display: flex; gap: 4px; margin-bottom: 14px; }
+  .review-line { width: 100%; height: 9px; margin-bottom: 6px; }
+  .review-short { width: 62%; height: 9px; margin-bottom: 16px; }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .rev-avatar { width: 28px; height: 28px; border-radius: 50%; background: #CACACA; }
+  .rev-name { width: 72px; height: 9px; }
+
+  /* ══════════════════════════════════
+     12 · FINAL CTA
+  ══════════════════════════════════ */
+  .final-cta {
+    background: #E8E8E8;
+    padding: 96px 80px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    border-top: 1px solid #D8D8D8;
+  }
+  .cta-eyebrow { width: 150px; height: 10px; margin-bottom: 20px; background: #BDBDBD; border-radius: 4px; }
+  .cta-h2a { width: 480px; height: 40px; margin-bottom: 12px; }
+  .cta-h2b { width: 320px; height: 40px; margin-bottom: 16px; }
+  .cta-sub { width: 360px; height: 10px; background: #CACACA; border-radius: 4px; margin-bottom: 40px; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; }
+  .cta-primary {
+    height: 56px; width: 240px;
+    background: #333;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: .03em;
+  }
+  .cta-secondary {
+    height: 56px; width: 160px;
+    border: 2.5px solid #888;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+  }
+
+  /* ══════════════════════════════════
+     FOOTER
+  ══════════════════════════════════ */
+  .footer {
+    background: #F0F0F0;
+    border-top: 1px solid #E0E0E0;
+    padding: 28px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo { width: 80px; height: 16px; }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-link { width: 56px; height: 9px; background: #CACACA; border-radius: 3px; }
+  .footer-copy { width: 120px; height: 9px; background: #CACACA; border-radius: 3px; }
+
+  /* ══════════════════════════════════
+     ANNOTATION LABELS
+  ══════════════════════════════════ */
+  .annot-bar {
+    background: #FAFAFA;
+    border-top: 1px dashed #D8D8D8;
+    border-bottom: 1px dashed #D8D8D8;
+    padding: 8px 80px;
+    font-size: 10px;
+    color: #AAAAAA;
+    font-style: italic;
+    letter-spacing: .02em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── 01 · NAV ─── -->
+<nav class="nav">
+  <div class="nav-logo ph"></div>
+  <div class="nav-links">
+    <div class="nav-link ph"></div>
+    <div class="nav-link ph"></div>
+    <div class="nav-link ph"></div>
+    <div class="nav-link ph"></div>
+  </div>
+  <div class="nav-cta">Ver en Amazon</div>
+</nav>
+<div class="annot-bar">01 · Navbar sticky · Logo / Links (El Film, Premios, Personajes, Galería) / CTA "Ver en Amazon"</div>
+
+<!-- ─── 02 · HERO ─── -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow ph"></div>
+    <div class="hero-h1a ph-dark"></div>
+    <div class="hero-h1b ph-dark"></div>
+    <div class="hero-sub ph"></div>
+    <div class="hero-sub ph"></div>
+    <div class="hero-sub2 ph"></div>
+    <div class="hero-btns">
+      <div class="btn-primary">Comprar en Amazon</div>
+      <div class="btn-secondary">Ver trailer</div>
+    </div>
+  </div>
+  <div class="hero-video">
+    <div class="video-badge">TRAILER OFICIAL</div>
+    <div class="play-circle">
+      <div class="play-triangle"></div>
+    </div>
+    <div class="video-caption">Reproducir trailer · 2:30 min</div>
+  </div>
+</section>
+<div class="annot-bar">02 · Hero · H1 impactante · Tagline · Video embed autoplay muted · CTA primario Amazon · CTA secundario trailer</div>
+
+<!-- ─── 03 · AWARDS ─── -->
+<section class="awards">
+  <div class="award-item">
+    <div class="award-badge"></div>
+    <div class="award-name ph"></div>
+    <div class="award-year"></div>
+  </div>
+  <div class="divider" style="height:64px;"></div>
+  <div class="award-item">
+    <div class="award-badge"></div>
+    <div class="award-name ph"></div>
+    <div class="award-year"></div>
+  </div>
+  <div class="divider" style="height:64px;"></div>
+  <div class="award-item">
+    <div class="award-badge"></div>
+    <div class="award-name ph"></div>
+    <div class="award-year"></div>
+  </div>
+  <div class="divider" style="height:64px;"></div>
+  <div class="award-item">
+    <div class="award-badge"></div>
+    <div class="award-name ph"></div>
+    <div class="award-year"></div>
+  </div>
+  <div class="divider" style="height:64px;"></div>
+  <div class="award-item">
+    <div class="award-badge"></div>
+    <div class="award-name ph"></div>
+    <div class="award-year"></div>
+  </div>
+</section>
+<div class="annot-bar">03 · Awards strip · 5 premios con badge circular + nombre + festival · Dividers verticales</div>
+
+<!-- ─── 04 · ABOUT ─── -->
+<section class="about">
+  <div class="about-text">
+    <div class="section-label"></div>
+    <div class="h2a ph-dark"></div>
+    <div class="h2b ph-dark"></div>
+    <div class="body-l ph"></div>
+    <div class="body-l ph"></div>
+    <div class="body-l ph"></div>
+    <div class="body-l ph"></div>
+    <div class="body-s ph" style="margin-bottom:32px;"></div>
+    <div class="stats">
+      <div class="stat-chip"><div class="stat-inner"></div></div>
+      <div class="stat-chip"><div class="stat-inner"></div></div>
+      <div class="stat-chip"><div class="stat-inner"></div></div>
+    </div>
+  </div>
+  <div class="about-imgs">
+    <div class="img-main">Still principal</div>
+    <div class="img-over">Still 2</div>
+  </div>
+</section>
+<div class="annot-bar">04 · About the film · Sinopsis · Stats: Duración / Año / Género · Imagen overlapping derecha</div>
+
+<!-- ─── 05 · GALLERY ─── -->
+<section class="gallery">
+  <div class="gallery-header">
+    <div class="gallery-h2 ph-dark"></div>
+    <div class="gallery-sub"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">Still 01</div>
+    <div class="gallery-item">Still 02</div>
+    <div class="gallery-item">Still 03</div>
+    <div class="gallery-item">Still 04</div>
+    <div class="gallery-item">Still 05</div>
+    <div class="gallery-item">Still 06</div>
+  </div>
+</section>
+<div class="annot-bar">05 · Stills gallery · Grid 3×2 · Screenshots del cortometraje · Lightbox al click</div>
+
+<!-- ─── 06 · CLIP 1 + QUOTE ─── -->
+<section class="clip1">
+  <div class="quote-block">
+    <div class="quote-mark">"</div>
+    <div class="q-line"></div>
+    <div class="q-line"></div>
+    <div class="q-line-s"></div>
+    <div class="quote-attr">
+      <div class="attr-avatar"></div>
+      <div>
+        <div class="attr-name ph-dark"></div>
+        <div style="height:5px;"></div>
+        <div class="attr-role"></div>
+      </div>
+    </div>
+  </div>
+  <div class="clip-video">
+    <div class="video-badge">EXTRACTO · 0:45</div>
+    <div class="play-circle">
+      <div class="play-triangle"></div>
+    </div>
+    <div class="video-caption">Ver fragmento del cortometraje</div>
+  </div>
+</section>
+<div class="annot-bar">06 · Extracto 1 + cita crítica · Quote de festival/prensa · Embed clip corto · Contexto narrativo</div>
+
+<!-- ─── 07 · PRODUCT CTA ─── -->
+<section class="product">
+  <div class="product-text">
+    <div class="section-label" style="margin-bottom:14px;"></div>
+    <div class="h2a ph-dark"></div>
+    <div class="h2b ph-dark" style="margin-bottom:32px;"></div>
+    <div class="includes-label"></div>
+    <div class="include-row"><div class="check-circle">✓</div><div class="include-text"></div></div>
+    <div class="include-row"><div class="check-circle">✓</div><div class="include-text" style="width:82%;"></div></div>
+    <div class="include-row"><div class="check-circle">✓</div><div class="include-text" style="width:90%;"></div></div>
+    <div class="include-row"><div class="check-circle">✓</div><div class="include-text" style="width:75%;"></div></div>
+    <div class="include-row"><div class="check-circle">✓</div><div class="include-text" style="width:88%;"></div></div>
+    <div style="height:32px;"></div>
+    <div class="btn-primary" style="width:100%;height:52px;border-radius:8px;font-size:14px;">Ver producto en Amazon</div>
+  </div>
+  <div class="product-card">
+    <div class="prod-img">Imagen del producto</div>
+    <div class="prod-title ph-dark"></div>
+    <div class="prod-title2 ph-dark"></div>
+    <div class="stars">
+      <div class="star"></div><div class="star"></div><div class="star"></div>
+      <div class="star"></div><div class="star"></div>
+      <div class="star-count"></div>
+    </div>
+    <div class="price">$XX.XX</div>
+    <div class="amazon-btn">Comprar en Amazon</div>
+    <div class="prime-line"></div>
+  </div>
+</section>
+<div class="annot-bar">07 · Producto Amazon · Lista de qué incluye · Mock ficha Amazon · Rating · Precio · CTA con logo Amazon</div>
+
+<!-- ─── 08 · PRESS ─── -->
+<section class="press">
+  <div class="press-header">
+    <div class="gallery-h2 ph-dark"></div>
+    <div class="gallery-sub"></div>
+  </div>
+  <div class="press-grid">
+    <div class="press-card">
+      <div class="press-logo"></div>
+      <div class="press-line ph"></div>
+      <div class="press-line ph"></div>
+      <div class="press-short ph"></div>
+    </div>
+    <div class="press-card">
+      <div class="press-logo"></div>
+      <div class="press-line ph"></div>
+      <div class="press-line ph"></div>
+      <div class="press-short ph"></div>
+    </div>
+    <div class="press-card">
+      <div class="press-logo"></div>
+      <div class="press-line ph"></div>
+      <div class="press-line ph"></div>
+      <div class="press-short ph"></div>
+    </div>
+  </div>
+  <div class="ratings">
+    <div class="rating-item">
+      <div class="rating-num">98%</div>
+      <div class="rating-lbl"></div>
+    </div>
+    <div class="rating-item">
+      <div class="rating-num">4.9</div>
+      <div class="rating-lbl"></div>
+    </div>
+    <div class="rating-item">
+      <div class="rating-num">12</div>
+      <div class="rating-lbl"></div>
+    </div>
+  </div>
+</section>
+<div class="annot-bar">08 · Prensa y aclamación · 3 press cards con logo + quote · Rating global / Score Amazon / Nº festivales</div>
+
+<!-- ─── 09 · CLIP 2 ─── -->
+<section class="clip2">
+  <div class="clip2-video">
+    <div class="video-badge">EXTRACTO 2 · 1:10</div>
+    <div class="play-circle">
+      <div class="play-triangle"></div>
+    </div>
+    <div class="video-caption">Escena destacada del cortometraje</div>
+  </div>
+  <div class="clip2-text">
+    <div class="section-label" style="margin-bottom:14px;"></div>
+    <div class="h2a ph-dark"></div>
+    <div style="height:6px;"></div>
+    <div class="body-l ph"></div>
+    <div class="body-l ph"></div>
+    <div class="body-l ph"></div>
+    <div class="body-s ph" style="margin-bottom:32px;"></div>
+    <div class="btn-secondary" style="width:200px;height:44px;">Ver el film completo</div>
+  </div>
+</section>
+<div class="annot-bar">09 · Extracto 2 · Distinta escena · Descripción narrativa · CTA secundario al producto</div>
+
+<!-- ─── 10 · CHARACTERS ─── -->
+<section class="characters">
+  <div class="press-header">
+    <div class="gallery-h2 ph-dark"></div>
+    <div class="gallery-sub"></div>
+  </div>
+  <div class="char-grid">
+    <div class="char-card">
+      <div class="char-img">Personaje 01</div>
+      <div class="char-info">
+        <div class="char-name ph-dark"></div>
+        <div class="char-role"></div>
+      </div>
+    </div>
+    <div class="char-card">
+      <div class="char-img">Personaje 02</div>
+      <div class="char-info">
+        <div class="char-name ph-dark"></div>
+        <div class="char-role"></div>
+      </div>
+    </div>
+    <div class="char-card">
+      <div class="char-img">Personaje 03</div>
+      <div class="char-info">
+        <div class="char-name ph-dark"></div>
+        <div class="char-role"></div>
+      </div>
+    </div>
+    <div class="char-card">
+      <div class="char-img">Personaje 04</div>
+      <div class="char-info">
+        <div class="char-name ph-dark"></div>
+        <div class="char-role"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="annot-bar">10 · Personajes · Grid 4 columnas · Portrait 3:4 + nombre + rol en la historia</div>
+
+<!-- ─── 11 · REVIEWS ─── -->
+<section class="reviews">
+  <div class="press-header">
+    <div class="gallery-h2 ph-dark"></div>
+    <div class="gallery-sub"></div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div>
+        <div class="star"></div><div class="star"></div>
+      </div>
+      <div class="review-line ph"></div>
+      <div class="review-line ph"></div>
+      <div class="review-short ph"></div>
+      <div class="reviewer">
+        <div class="rev-avatar"></div>
+        <div class="rev-name ph"></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div>
+        <div class="star"></div><div class="star"></div>
+      </div>
+      <div class="review-line ph"></div>
+      <div class="review-line ph"></div>
+      <div class="review-short ph"></div>
+      <div class="reviewer">
+        <div class="rev-avatar"></div>
+        <div class="rev-name ph"></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div>
+        <div class="star"></div><div class="star"></div>
+      </div>
+      <div class="review-line ph"></div>
+      <div class="review-line ph"></div>
+      <div class="review-short ph"></div>
+      <div class="reviewer">
+        <div class="rev-avatar"></div>
+        <div class="rev-name ph"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="annot-bar">11 · Reseñas clientes · 3 reviews verificadas Amazon · 5 estrellas · Avatar + nombre · CTA ver más</div>
+
+<!-- ─── 12 · FINAL CTA ─── -->
+<section class="final-cta">
+  <div class="cta-eyebrow"></div>
+  <div class="cta-h2a ph-dark"></div>
+  <div class="cta-h2b ph-dark"></div>
+  <div class="cta-sub"></div>
+  <div class="cta-btns">
+    <div class="cta-primary">Comprar en Amazon</div>
+    <div class="cta-secondary">Ver trailer</div>
+  </div>
+</section>
+<div class="annot-bar">12 · CTA final · Alto impacto · Headline urgente · CTA Amazon primario · CTA trailer secundario · Background con still</div>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <div class="footer-logo ph"></div>
+  <div class="footer-links">
+    <div class="footer-link"></div>
+    <div class="footer-link"></div>
+    <div class="footer-link"></div>
+  </div>
+  <div class="footer-copy"></div>
+</footer>
+
+</body>
+</html>
